@@ -1,0 +1,195 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人工智能课堂笔记</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173c40;--muted:#738481;--paper:#fbfaf6;--soft:#e9efec;--line:#d6dfdc;--accent:#bd7654}
+body{margin:0;background:#f2f1eb;color:var(--ink);font-family:"Microsoft YaHei","Noto Sans SC",sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{height:66px;padding:0 max(20px,calc((100vw - 1120px)/2));background:rgba(251,250,246,.95);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;min-width:210px}
+.logo{width:35px;height:35px;border-radius:10px;background:var(--ink);color:#d8e7e3;display:grid;place-items:center;font:700 10px Georgia}
+.brand b{display:block;font-size:12px}.brand small{display:block;font:7px Georgia;letter-spacing:1.5px;color:#91a09d;margin-top:3px}
+.tabs{display:flex;gap:4px;flex:1}.tab{border:0;background:transparent;color:#718481;padding:8px 12px;border-radius:7px;font-size:10px}
+.tab.active{background:var(--ink);color:white}
+.actions{display:flex;align-items:center;gap:8px}.save{font-size:8px;color:#8b9995}
+.btn{border:1px solid var(--line);background:transparent;color:var(--ink);height:34px;padding:0 12px;border-radius:8px;font-size:9px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ai{background:var(--accent);border-color:var(--accent);color:white}
+main{max-width:1120px;margin:auto;padding:38px 20px 70px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+.kicker{font:700 8px Georgia;letter-spacing:2.5px;color:#819691;margin:0 0 10px}
+h1{font:700 clamp(30px,4vw,45px)/1.1 "KaiTi","STKaiti",serif;letter-spacing:2px;margin:0}
+.hero p:last-child{font-size:10px;color:var(--muted);margin:10px 0 0}
+.date{border-left:3px solid var(--accent);padding-left:13px}.date b{display:block;font:700 23px Georgia}.date span{font-size:8px;color:#8b9995;letter-spacing:1px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 30px rgba(30,66,67,.04)}
+.meta{display:grid;grid-template-columns:1.4fr 1fr .7fr;margin-bottom:13px;overflow:hidden}
+.meta label{padding:14px 17px;border-right:1px solid var(--line)}.meta label:last-child{border:0}
+label span{display:block;font-size:8px;color:#83938f;margin-bottom:6px}
+.meta input,.taskline{border:0;outline:0;background:transparent;width:100%;color:var(--ink);font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 310px;gap:13px}
+.writing{padding:18px;min-height:430px;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h2{font:700 17px "KaiTi","STKaiti",serif;margin:0;letter-spacing:1px}
+.head small{color:#9aa7a4;font-size:8px}
+.lined{width:100%;border:0;outline:0;resize:vertical;color:#29494b;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#dce4e1 32px);font-size:12px;line-height:32px;padding:0 3px}
+.writing .lined{flex:1;min-height:330px}
+.side{display:flex;flex-direction:column;gap:13px}.side .card{padding:15px}.side h2{font-size:14px;margin-bottom:7px}
+.small{min-height:68px;width:100%;border:0;outline:0;resize:vertical;background:transparent;color:#29494b;font-size:10px;line-height:1.9}
+::placeholder{color:#a7b1ae}
+.tasks{display:grid;gap:7px}.task{display:flex;align-items:center;gap:7px;border-bottom:1px solid #e0e6e3;padding-bottom:7px}
+.task input[type=checkbox]{accent-color:var(--ink);margin:0}.taskline{font-size:9px}
+.summary{padding:15px 18px;margin-top:13px}.summary .small{min-height:50px}
+.view{display:none}.view.active{display:block;animation:show .2s ease}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form{padding:18px}
+.form textarea{width:100%;min-height:145px;resize:vertical;border:1px solid var(--line);border-radius:8px;outline:0;padding:11px;background:#fff;color:#29494b;font-size:10px;line-height:1.7}
+.footer{text-align:center;color:#91a19d;font:7px Georgia;letter-spacing:2px;margin-top:30px}
+.fab{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border:0;border-radius:50%;background:var(--ink);color:white;font:700 9px Georgia;box-shadow:0 12px 30px rgba(23,60,64,.28);z-index:31}
+.assistant{position:fixed;right:18px;bottom:18px;width:min(340px,calc(100vw - 20px));height:min(520px,calc(100vh - 24px));background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 25px 65px rgba(22,56,59,.25);z-index:32;display:flex;flex-direction:column;overflow:hidden}
+.assistant[hidden]{display:none}.aihead{height:58px;background:var(--ink);color:white;display:flex;align-items:center;gap:9px;padding:0 14px}
+.robot{width:32px;height:32px;border-radius:9px;background:#d9e8e4;color:var(--ink);display:grid;place-items:center;font:700 8px Georgia}
+.aihead div{flex:1}.aihead b{display:block;font-size:11px}.aihead small{font-size:7px;color:#b5d0ca}
+.close{border:0;background:rgba(255,255,255,.1);color:white;width:27px;height:27px;border-radius:50%;font-size:16px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px;background:var(--soft);border-bottom:1px solid var(--line)}
+.quick button{border:1px solid #ccd8d4;background:var(--paper);color:#365d5d;border-radius:6px;padding:7px 2px;font-size:8px}
+.chat{flex:1;overflow:auto;padding:11px}.msg{margin-bottom:8px;display:flex}.msg.user{justify-content:flex-end}
+.bubble{max-width:85%;padding:8px 9px;border-radius:10px 10px 10px 3px;background:#e6efeb;font-size:9px;line-height:1.65;white-space:pre-wrap}
+.msg.user .bubble{background:var(--ink);color:white;border-radius:10px 10px 3px 10px}
+.ask{display:flex;gap:5px;padding:8px;border-top:1px solid var(--line);background:white}.ask input{flex:1;min-width:0;height:35px;border:1px solid var(--line);border-radius:7px;outline:0;padding:0 9px;font-size:9px}
+.ask button{width:35px;border:0;border-radius:7px;background:var(--accent);color:white}
+@keyframes show{from{opacity:0;transform:translateY(4px)}}
+@media(max-width:850px){.topbar{padding:0 14px;gap:10px}.brand{min-width:0}.brand div{display:none}.grid,.forms{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.save,.print{display:none}.hero{align-items:flex-start}.date{display:none}}
+@media(max-width:560px){.topbar{height:58px}.tab{padding:7px;font-size:9px}.actions .ai{width:34px;padding:0;font-size:0}.actions .ai:after{content:"AI";font-size:8px}.hero{padding-top:2px}.side{grid-template-columns:1fr}.assistant{right:6px;bottom:6px;width:calc(100vw - 12px);height:calc(100vh - 12px)}.fab{right:12px;bottom:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">AI</span><div><b>AI 课堂笔记</b><small>LEARN · THINK · REVIEW</small></div></div>
+  <nav class="tabs">
+    <button class="tab active" data-view="notes">课堂笔记</button>
+    <button class="tab" data-view="lab">实验记录</button>
+    <button class="tab" data-view="review">阶段复习</button>
+  </nav>
+  <div class="actions"><span class="save" id="save">自动保存</span><a class="btn print" href="AI-Class-Notebook.pdf" target="_blank">打印版</a><button class="btn ai" id="open-ai">问问 AI</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="kicker">ARTIFICIAL INTELLIGENCE</p><h1>人工智能课堂笔记</h1><p>只记录真正重要的内容，写下问题、方法和实验结果。</p></div>
+    <div class="date"><b id="date">—</b><span id="day">TODAY</span></div>
+  </section>
+
+  <section class="view active" id="notes">
+    <div class="card meta">
+      <label><span>本节主题</span><input class="save-field" data-key="topic" placeholder="例如：梯度下降与反向传播"></label>
+      <label><span>任课老师</span><input class="save-field" data-key="teacher" placeholder="老师姓名"></label>
+      <label><span>日期</span><input class="save-field" data-key="classdate" placeholder="____ / ____ / ____"></label>
+    </div>
+    <div class="grid">
+      <section class="card writing"><div class="head"><h2>课堂记录</h2><small>原理 · 流程 · 例子 · 代码</small></div><textarea class="lined save-field" data-key="notes" placeholder="老师讲了什么？先记问题和结论，再补关键步骤。"></textarea></section>
+      <aside class="side">
+        <section class="card"><h2>核心概念</h2><textarea class="small save-field" data-key="concepts" placeholder="定义、公式、参数…"></textarea></section>
+        <section class="card"><h2>我的疑问</h2><textarea class="small save-field" data-key="questions" placeholder="还没听懂的地方…"></textarea></section>
+        <section class="card"><h2>作业与复习</h2><div class="tasks">
+          <label class="task"><input type="checkbox" class="save-field" data-key="task1"><input class="taskline save-field" data-key="task1text" placeholder="第一项任务"></label>
+          <label class="task"><input type="checkbox" class="save-field" data-key="task2"><input class="taskline save-field" data-key="task2text" placeholder="第二项任务"></label>
+          <label class="task"><input type="checkbox" class="save-field" data-key="task3"><input class="taskline save-field" data-key="task3text" placeholder="第三项任务"></label>
+        </div></section>
+      </aside>
+    </div>
+    <section class="card summary"><span>用自己的话总结</span><textarea class="small save-field" data-key="summary" placeholder="合上笔记后，用一两句话解释今天学到的核心内容。"></textarea></section>
+  </section>
+
+  <section class="view" id="lab"><div class="forms">
+    <section class="card form"><h2>实验目标</h2><textarea class="save-field" data-key="lab_goal" placeholder="这次实验想验证什么问题？"></textarea></section>
+    <section class="card form"><h2>数据与参数</h2><textarea class="save-field" data-key="lab_setup" placeholder="数据集、模型、关键参数、评价指标…"></textarea></section>
+    <section class="card form"><h2>结果与现象</h2><textarea class="save-field" data-key="lab_result" placeholder="运行结果、曲线、异常现象…"></textarea></section>
+    <section class="card form"><h2>原因与改进</h2><textarea class="save-field" data-key="lab_improve" placeholder="为什么得到这个结果？下次怎样改进？"></textarea></section>
+    <section class="card form"><h2>一句话结论</h2><textarea class="save-field" data-key="lab_conclusion" placeholder="我能从这个实验得出什么结论？"></textarea></section>
+    <section class="card form"><h2>下一步</h2><textarea class="save-field" data-key="lab_next" placeholder="接下来要验证什么？"></textarea></section>
+  </div></section>
+
+  <section class="view" id="review"><div class="forms">
+    <section class="card form"><h2>我已经理解</h2><textarea class="save-field" data-key="review_known" placeholder="不看笔记，先回忆今天掌握的内容…"></textarea></section>
+    <section class="card form"><h2>我还需要练习</h2><textarea class="save-field" data-key="review_unknown" placeholder="写下令你困惑的公式、方法或问题…"></textarea></section>
+    <section class="card form"><h2>下一步行动</h2><textarea class="save-field" data-key="review_action" placeholder="补概念、重跑实验、问老师，或者再做一道题。"></textarea></section>
+    <section class="card form"><h2>阶段目标</h2><textarea class="save-field" data-key="review_goal" placeholder="完成这一阶段后，我希望能够…"></textarea></section>
+  </div></section>
+  <footer class="footer">DATA · MODEL · TRAIN · EVALUATE · IMPROVE</footer>
+</main>
+
+<button class="fab" id="fab">AI</button>
+<aside class="assistant" id="ai" hidden>
+  <header class="aihead"><span class="robot">AI</span><div><b>AI 学习助手</b><small>本地离线 · 帮你理解课堂内容</small></div><button class="close" id="close-ai">×</button></header>
+  <div class="quick"><button data-action="term">解释术语</button><button data-action="notes">整理笔记</button><button data-action="quiz">出 3 道题</button></div>
+  <div class="chat" id="chat"><div class="msg"><div class="bubble">你好，我可以解释常用 AI 概念，也能帮你检查笔记和生成练习题。</div></div></div>
+  <form class="ask" id="ask"><input id="text" placeholder="例如：什么是过拟合？"><button>↑</button></form>
+</aside>
+
+<script>
+(() => {
+  const storage='ai-class-notebook-v1';
+  const fields=[...document.querySelectorAll('.save-field')];
+  const saved=JSON.parse(localStorage.getItem(storage)||'{}');
+  const status=document.getElementById('save');
+  fields.forEach(el=>{
+    const value=saved[el.dataset.key];
+    if(el.type==='checkbox')el.checked=!!value;else if(value)el.value=value;
+    el.addEventListener('input',save);el.addEventListener('change',save);
+  });
+  let timer;
+  function save(){
+    const data={};fields.forEach(el=>data[el.dataset.key]=el.type==='checkbox'?el.checked:el.value);
+    clearTimeout(timer);status.textContent='正在保存…';
+    timer=setTimeout(()=>{localStorage.setItem(storage,JSON.stringify(data));status.textContent='已自动保存';},150);
+  }
+  const now=new Date();
+  document.getElementById('date').textContent=String(now.getMonth()+1).padStart(2,'0')+' / '+String(now.getDate()).padStart(2,'0');
+  document.getElementById('day').textContent=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'][now.getDay()];
+  let view='课堂笔记';
+  document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    tab.classList.add('active');document.getElementById(tab.dataset.view).classList.add('active');view=tab.textContent.trim();
+  });
+  const ai=document.getElementById('ai'),fab=document.getElementById('fab'),chat=document.getElementById('chat'),text=document.getElementById('text');
+  function open(){ai.hidden=false;fab.hidden=true}function close(){ai.hidden=true;fab.hidden=false}
+  fab.onclick=open;document.getElementById('open-ai').onclick=open;document.getElementById('close-ai').onclick=close;
+  function add(content,user=false){const row=document.createElement('div');row.className='msg'+(user?' user':'');const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=content;row.append(bubble);chat.append(row);chat.scrollTop=chat.scrollHeight}
+  const kb=[
+    [/人工智能|\bai\b/,'人工智能是让机器完成感知、学习、推理和决策的技术总称。可以从“问题、数据、方法、评价”四个角度理解。'],
+    [/机器学习|\bml\b/,'机器学习让模型从数据中学习规律。基本流程是：数据 → 训练 → 预测 → 评估。'],
+    [/深度学习|\bdl\b/,'深度学习用多层神经网络自动学习特征。层数更深不一定更好，还要看数据、训练和评估结果。'],
+    [/梯度下降|梯度/,'梯度下降沿损失函数下降的方向更新参数。学习率太大容易震荡，太小则收敛很慢。'],
+    [/反向传播|backprop/i,'反向传播用链式法则计算各层参数的梯度；梯度下降再用这些梯度更新参数。'],
+    [/过拟合|overfit/i,'过拟合是模型记住了训练数据，却对新数据表现差。常见办法有增加数据、正则化、早停和数据增强。'],
+    [/损失函数|loss/i,'损失函数衡量预测与目标的差距，训练的目标就是让损失尽可能小。'],
+    [/transformer/i,'Transformer 是基于注意力机制的神经网络架构，能建模序列中不同位置之间的关系，是很多大模型的基础。'],
+    [/token/i,'Token 是模型处理文本的基本单位，可以是一个字、词或词的一部分。Token 越多，输入成本和计算量通常越高。'],
+    [/幻觉|hallucination/i,'幻觉是模型生成看似合理但不符合事实的信息。应通过检索、引用来源和人工检查来降低风险。']
+  ];
+  function summary(){
+    const topic=document.querySelector('[data-key=topic]').value.trim();
+    const notes=document.querySelector('[data-key=notes]').value.trim();
+    if(!topic&&!notes)return '先在“课堂笔记”里写下本节主题和几条课堂记录，我就能帮你检查结构。';
+    return '当前主题：'+(topic||'未填写')+'\n笔记字数：'+notes.length+'\n建议检查：\n① 是否写清问题与结论？\n② 是否记录方法的关键步骤？\n③ 疑问是否已经标记？';
+  }
+  function answer(input){
+    for(const [match,reply] of kb)if(match.test(input))return reply;
+    if(/整理|总结|重点/.test(input))return summary();
+    if(/题|练习|quiz/i.test(input))return '复习题：\n1. 今天的方法要解决什么问题？\n2. 它和上一种方法的核心差别是什么？\n3. 如果结果不好，你会先检查哪三个地方？';
+    return '可以按“问题 → 概念 → 方法 → 实验 → 结论”来理解。你正在查看「'+view+'」。也可以直接问我梯度下降、过拟合、Transformer 等术语。';
+  }
+  document.getElementById('ask').onsubmit=e=>{e.preventDefault();const q=text.value.trim();if(!q)return;add(q,true);text.value='';setTimeout(()=>add(answer(q)),200)};
+  document.querySelectorAll('[data-action]').forEach(btn=>btn.onclick=()=>{
+    const action=btn.dataset.action;
+    if(action==='term'){add('请告诉我你想理解的 AI 术语，例如：梯度下降、过拟合、Transformer。',true);return}
+    if(action==='notes'){add('帮我整理课堂笔记',true);setTimeout(()=>add(summary()),200);return}
+    add('出 3 道复习题',true);setTimeout(()=>add(answer('出题')),200);
+  });
+})();
+</script>
+</body>
+</html>
