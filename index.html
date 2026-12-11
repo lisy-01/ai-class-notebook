@@ -1,195 +1,1237 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>人工智能课堂笔记</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#173c40;--muted:#738481;--paper:#fbfaf6;--soft:#e9efec;--line:#d6dfdc;--accent:#bd7654}
-body{margin:0;background:#f2f1eb;color:var(--ink);font-family:"Microsoft YaHei","Noto Sans SC",sans-serif}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.topbar{height:66px;padding:0 max(20px,calc((100vw - 1120px)/2));background:rgba(251,250,246,.95);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:center;gap:10px;min-width:210px}
-.logo{width:35px;height:35px;border-radius:10px;background:var(--ink);color:#d8e7e3;display:grid;place-items:center;font:700 10px Georgia}
-.brand b{display:block;font-size:12px}.brand small{display:block;font:7px Georgia;letter-spacing:1.5px;color:#91a09d;margin-top:3px}
-.tabs{display:flex;gap:4px;flex:1}.tab{border:0;background:transparent;color:#718481;padding:8px 12px;border-radius:7px;font-size:10px}
-.tab.active{background:var(--ink);color:white}
-.actions{display:flex;align-items:center;gap:8px}.save{font-size:8px;color:#8b9995}
-.btn{border:1px solid var(--line);background:transparent;color:var(--ink);height:34px;padding:0 12px;border-radius:8px;font-size:9px;text-decoration:none;display:inline-flex;align-items:center}
-.btn.ai{background:var(--accent);border-color:var(--accent);color:white}
-main{max-width:1120px;margin:auto;padding:38px 20px 70px}
-.hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
-.kicker{font:700 8px Georgia;letter-spacing:2.5px;color:#819691;margin:0 0 10px}
-h1{font:700 clamp(30px,4vw,45px)/1.1 "KaiTi","STKaiti",serif;letter-spacing:2px;margin:0}
-.hero p:last-child{font-size:10px;color:var(--muted);margin:10px 0 0}
-.date{border-left:3px solid var(--accent);padding-left:13px}.date b{display:block;font:700 23px Georgia}.date span{font-size:8px;color:#8b9995;letter-spacing:1px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 30px rgba(30,66,67,.04)}
-.meta{display:grid;grid-template-columns:1.4fr 1fr .7fr;margin-bottom:13px;overflow:hidden}
-.meta label{padding:14px 17px;border-right:1px solid var(--line)}.meta label:last-child{border:0}
-label span{display:block;font-size:8px;color:#83938f;margin-bottom:6px}
-.meta input,.taskline{border:0;outline:0;background:transparent;width:100%;color:var(--ink);font-size:12px;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 310px;gap:13px}
-.writing{padding:18px;min-height:430px;display:flex;flex-direction:column}
-.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-h2{font:700 17px "KaiTi","STKaiti",serif;margin:0;letter-spacing:1px}
-.head small{color:#9aa7a4;font-size:8px}
-.lined{width:100%;border:0;outline:0;resize:vertical;color:#29494b;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#dce4e1 32px);font-size:12px;line-height:32px;padding:0 3px}
-.writing .lined{flex:1;min-height:330px}
-.side{display:flex;flex-direction:column;gap:13px}.side .card{padding:15px}.side h2{font-size:14px;margin-bottom:7px}
-.small{min-height:68px;width:100%;border:0;outline:0;resize:vertical;background:transparent;color:#29494b;font-size:10px;line-height:1.9}
-::placeholder{color:#a7b1ae}
-.tasks{display:grid;gap:7px}.task{display:flex;align-items:center;gap:7px;border-bottom:1px solid #e0e6e3;padding-bottom:7px}
-.task input[type=checkbox]{accent-color:var(--ink);margin:0}.taskline{font-size:9px}
-.summary{padding:15px 18px;margin-top:13px}.summary .small{min-height:50px}
-.view{display:none}.view.active{display:block;animation:show .2s ease}
-.forms{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form{padding:18px}
-.form textarea{width:100%;min-height:145px;resize:vertical;border:1px solid var(--line);border-radius:8px;outline:0;padding:11px;background:#fff;color:#29494b;font-size:10px;line-height:1.7}
-.footer{text-align:center;color:#91a19d;font:7px Georgia;letter-spacing:2px;margin-top:30px}
-.fab{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border:0;border-radius:50%;background:var(--ink);color:white;font:700 9px Georgia;box-shadow:0 12px 30px rgba(23,60,64,.28);z-index:31}
-.assistant{position:fixed;right:18px;bottom:18px;width:min(340px,calc(100vw - 20px));height:min(520px,calc(100vh - 24px));background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 25px 65px rgba(22,56,59,.25);z-index:32;display:flex;flex-direction:column;overflow:hidden}
-.assistant[hidden]{display:none}.aihead{height:58px;background:var(--ink);color:white;display:flex;align-items:center;gap:9px;padding:0 14px}
-.robot{width:32px;height:32px;border-radius:9px;background:#d9e8e4;color:var(--ink);display:grid;place-items:center;font:700 8px Georgia}
-.aihead div{flex:1}.aihead b{display:block;font-size:11px}.aihead small{font-size:7px;color:#b5d0ca}
-.close{border:0;background:rgba(255,255,255,.1);color:white;width:27px;height:27px;border-radius:50%;font-size:16px}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px;background:var(--soft);border-bottom:1px solid var(--line)}
-.quick button{border:1px solid #ccd8d4;background:var(--paper);color:#365d5d;border-radius:6px;padding:7px 2px;font-size:8px}
-.chat{flex:1;overflow:auto;padding:11px}.msg{margin-bottom:8px;display:flex}.msg.user{justify-content:flex-end}
-.bubble{max-width:85%;padding:8px 9px;border-radius:10px 10px 10px 3px;background:#e6efeb;font-size:9px;line-height:1.65;white-space:pre-wrap}
-.msg.user .bubble{background:var(--ink);color:white;border-radius:10px 10px 3px 10px}
-.ask{display:flex;gap:5px;padding:8px;border-top:1px solid var(--line);background:white}.ask input{flex:1;min-width:0;height:35px;border:1px solid var(--line);border-radius:7px;outline:0;padding:0 9px;font-size:9px}
-.ask button{width:35px;border:0;border-radius:7px;background:var(--accent);color:white}
-@keyframes show{from{opacity:0;transform:translateY(4px)}}
-@media(max-width:850px){.topbar{padding:0 14px;gap:10px}.brand{min-width:0}.brand div{display:none}.grid,.forms{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.save,.print{display:none}.hero{align-items:flex-start}.date{display:none}}
-@media(max-width:560px){.topbar{height:58px}.tab{padding:7px;font-size:9px}.actions .ai{width:34px;padding:0;font-size:0}.actions .ai:after{content:"AI";font-size:8px}.hero{padding-top:2px}.side{grid-template-columns:1fr}.assistant{right:6px;bottom:6px;width:calc(100vw - 12px);height:calc(100vh - 12px)}.fab{right:12px;bottom:12px}}
-</style>
-</head>
-<body>
-<header class="topbar">
-  <div class="brand"><span class="logo">AI</span><div><b>AI 课堂笔记</b><small>LEARN · THINK · REVIEW</small></div></div>
-  <nav class="tabs">
-    <button class="tab active" data-view="notes">课堂笔记</button>
-    <button class="tab" data-view="lab">实验记录</button>
-    <button class="tab" data-view="review">阶段复习</button>
-  </nav>
-  <div class="actions"><span class="save" id="save">自动保存</span><a class="btn print" href="AI-Class-Notebook.pdf" target="_blank">打印版</a><button class="btn ai" id="open-ai">问问 AI</button></div>
-</header>
-<main>
-  <section class="hero">
-    <div><p class="kicker">ARTIFICIAL INTELLIGENCE</p><h1>人工智能课堂笔记</h1><p>只记录真正重要的内容，写下问题、方法和实验结果。</p></div>
-    <div class="date"><b id="date">—</b><span id="day">TODAY</span></div>
-  </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI 课堂笔记本：记录人工智能基础、大模型、DeepSeek 接入 Codex、GitHub Pages 网站发布与 AI Skill 使用。"
+    />
+    <meta name="theme-color" content="#102b2b" />
+    <title>AI 课堂笔记本</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-book" viewBox="0 0 24 24">
+        <path d="M12 7v14"></path>
+        <path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H3"></path>
+        <path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h6"></path>
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3-1.9 5.1a2 2 0 0 1-1.2 1.2L3.8 11.2a1 1 0 0 0 0 1.9l5.1 1.9a2 2 0 0 1 1.2 1.2L12 21l1.9-5.1a2 2 0 0 1 1.2-1.2l5.1-1.9a1 1 0 0 0 0-1.9l-5.1-1.9a2 2 0 0 1-1.2-1.2Z"></path>
+        <path d="M5 3v4"></path>
+        <path d="M19 17v4"></path>
+        <path d="M3 5h4"></path>
+        <path d="M17 19h4"></path>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 6h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 18h16"></path>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+      </symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5"></path>
+      </symbol>
+      <symbol id="icon-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="m9 12 2 2 4-4"></path>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+      </symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"></path>
+        <path d="M8 19c-3 .9-3-1.5-4-2"></path>
+      </symbol>
+      <symbol id="icon-printer" viewBox="0 0 24 24">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 9V3h12v6"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </symbol>
+      <symbol id="icon-brain" viewBox="0 0 24 24">
+        <path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v.5a3 3 0 0 0-2 5.2A3 3 0 0 0 4 15.5 3 3 0 0 0 7 18h.5a2.5 2.5 0 0 0 5 0V5a3 3 0 0 0-3-3Z"></path>
+        <path d="M14.5 2A2.5 2.5 0 0 1 17 4.5v.5a3 3 0 0 1 2 5.2 3 3 0 0 1 1 5.3A3 3 0 0 1 17 18h-.5a2.5 2.5 0 0 1-5 0V5a3 3 0 0 1 3-3Z"></path>
+        <path d="M9 8h2"></path>
+        <path d="M13 8h2"></path>
+        <path d="M9 13h2"></path>
+        <path d="M13 13h2"></path>
+      </symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+        <path d="m6 9 3 3-3 3"></path>
+        <path d="M13 15h5"></path>
+      </symbol>
+      <symbol id="icon-key" viewBox="0 0 24 24">
+        <circle cx="7.5" cy="15.5" r="5.5"></circle>
+        <path d="m21 2-9.6 9.6"></path>
+        <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+      </symbol>
+      <symbol id="icon-rocket" viewBox="0 0 24 24">
+        <path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"></path>
+        <path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.7 12.7 0 0 1 22 2c0 2.7-.6 8.4-6 11.1a22 22 0 0 1-4 1.9Z"></path>
+        <path d="M9 12H4s.5-2.8 2-4c1.7-1.3 5 0 5 0"></path>
+        <path d="M12 15v5s2.8-.5 4-2c1.3-1.7 0-5 0-5"></path>
+      </symbol>
+      <symbol id="icon-git-branch" viewBox="0 0 24 24">
+        <line x1="6" x2="6" y1="3" y2="15"></line>
+        <circle cx="18" cy="6" r="3"></circle>
+        <circle cx="6" cy="18" r="3"></circle>
+        <path d="M18 9a9 9 0 0 1-9 9"></path>
+      </symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24">
+        <path d="m12 2 9 5-9 5-9-5 9-5Z"></path>
+        <path d="m3 12 9 5 9-5"></path>
+        <path d="m3 17 9 5 9-5"></path>
+      </symbol>
+      <symbol id="icon-wand" viewBox="0 0 24 24">
+        <path d="m15 4 5 5"></path>
+        <path d="M3 21 17 7"></path>
+        <path d="M14 3v4"></path>
+        <path d="M19 8h4"></path>
+        <path d="M3 11v4"></path>
+        <path d="M8 6V2"></path>
+      </symbol>
+      <symbol id="icon-lightbulb" viewBox="0 0 24 24">
+        <path d="M9 18h6"></path>
+        <path d="M10 22h4"></path>
+        <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.5 1 2.3h6c0-.8.4-1.8 1-2.3A7 7 0 0 0 12 2Z"></path>
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M15 3h6v6"></path>
+        <path d="M10 14 21 3"></path>
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+      </symbol>
+      <symbol id="icon-circle-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-3 2-3 4"></path>
+        <path d="M12 17h.01"></path>
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"></path>
+      </symbol>
+    </svg>
 
-  <section class="view active" id="notes">
-    <div class="card meta">
-      <label><span>本节主题</span><input class="save-field" data-key="topic" placeholder="例如：梯度下降与反向传播"></label>
-      <label><span>任课老师</span><input class="save-field" data-key="teacher" placeholder="老师姓名"></label>
-      <label><span>日期</span><input class="save-field" data-key="classdate" placeholder="____ / ____ / ____"></label>
-    </div>
-    <div class="grid">
-      <section class="card writing"><div class="head"><h2>课堂记录</h2><small>原理 · 流程 · 例子 · 代码</small></div><textarea class="lined save-field" data-key="notes" placeholder="老师讲了什么？先记问题和结论，再补关键步骤。"></textarea></section>
-      <aside class="side">
-        <section class="card"><h2>核心概念</h2><textarea class="small save-field" data-key="concepts" placeholder="定义、公式、参数…"></textarea></section>
-        <section class="card"><h2>我的疑问</h2><textarea class="small save-field" data-key="questions" placeholder="还没听懂的地方…"></textarea></section>
-        <section class="card"><h2>作业与复习</h2><div class="tasks">
-          <label class="task"><input type="checkbox" class="save-field" data-key="task1"><input class="taskline save-field" data-key="task1text" placeholder="第一项任务"></label>
-          <label class="task"><input type="checkbox" class="save-field" data-key="task2"><input class="taskline save-field" data-key="task2text" placeholder="第二项任务"></label>
-          <label class="task"><input type="checkbox" class="save-field" data-key="task3"><input class="taskline save-field" data-key="task3text" placeholder="第三项任务"></label>
-        </div></section>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="icon-button menu-toggle" type="button" aria-label="打开课程目录" aria-expanded="false">
+          <svg><use href="#icon-menu"></use></svg>
+        </button>
+        <a class="brand" href="#home" aria-label="AI 课堂笔记本首页">
+          <span class="brand-mark"><svg><use href="#icon-book"></use></svg></span>
+          <span>
+            <strong>AI 课堂笔记本</strong>
+            <small>从理解模型到发布作品</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <button class="search-trigger" type="button" aria-label="搜索笔记">
+            <svg><use href="#icon-search"></use></svg>
+            <span>搜索笔记</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-button" id="printButton" type="button" aria-label="打印当前章节" title="打印当前章节">
+            <svg><use href="#icon-printer"></use></svg>
+          </button>
+          <a
+            class="icon-button"
+            href="https://github.com/lisy-01/ai-class-notebook"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="打开 GitHub 仓库"
+            title="GitHub 仓库"
+          >
+            <svg><use href="#icon-github"></use></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="课程目录">
+        <div class="sidebar-head">
+          <p class="eyebrow">2026 · 课堂记录</p>
+          <h2>课程目录</h2>
+          <button class="icon-button sidebar-close" type="button" aria-label="关闭课程目录">
+            <svg><use href="#icon-x"></use></svg>
+          </button>
+        </div>
+
+        <nav class="lesson-nav" aria-label="三节课">
+          <button class="lesson-link is-active" type="button" data-chapter="chapter-1">
+            <span class="lesson-number">01</span>
+            <span>
+              <strong>认识人工智能</strong>
+              <small>AI、大模型与能力边界</small>
+            </span>
+            <svg><use href="#icon-arrow-right"></use></svg>
+          </button>
+          <button class="lesson-link" type="button" data-chapter="chapter-2">
+            <span class="lesson-number">02</span>
+            <span>
+              <strong>接通工具链</strong>
+              <small>DeepSeek、Codex 与 GitHub</small>
+            </span>
+            <svg><use href="#icon-arrow-right"></use></svg>
+          </button>
+          <button class="lesson-link" type="button" data-chapter="chapter-3">
+            <span class="lesson-number">03</span>
+            <span>
+              <strong>发布与复用</strong>
+              <small>网站上线、分享与 AI Skill</small>
+            </span>
+            <svg><use href="#icon-arrow-right"></use></svg>
+          </button>
+        </nav>
+
+        <div class="progress-panel">
+          <div class="progress-copy">
+            <span>学习进度</span>
+            <strong id="progressLabel">0 / 15</strong>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="学习进度"
+            aria-valuemin="0"
+            aria-valuemax="15"
+            aria-valuenow="0"
+          >
+            <span id="progressBar"></span>
+          </div>
+          <p id="progressHint">勾选每节的“掌握检查”，进度会自动保存在本机。</p>
+        </div>
+
+        <div class="sidebar-note">
+          <svg><use href="#icon-lightbulb"></use></svg>
+          <p><strong>笔记本规则</strong>先写清概念，再记录命令，最后用作品证明自己真的会了。</p>
+        </div>
       </aside>
+
+      <button class="sidebar-scrim" type="button" aria-label="关闭课程目录"></button>
+
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <section class="chapter is-active" id="chapter-1" data-title="第一课：认识人工智能">
+          <div class="chapter-hero lesson-one-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">LESSON 01 · 基础认知</p>
+              <h1>人工智能不是魔法，<br /><span>它是一套学习规律的方法。</span></h1>
+              <p class="hero-lead">
+                从“什么算 AI”开始，理解机器学习、生成式 AI 和大语言模型之间的关系，并建立一个最重要的判断：模型能生成答案，不等于答案天然正确。
+              </p>
+              <div class="hero-meta">
+                <span><svg><use href="#icon-brain"></use></svg>约 25 分钟</span>
+                <span><svg><use href="#icon-layers"></use></svg>5 个核心概念</span>
+                <span><svg><use href="#icon-check-circle"></use></svg>5 项掌握检查</span>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="model-node node-a"><span>数据</span></div>
+              <div class="model-node node-b"><span>规律</span></div>
+              <div class="model-node node-c"><span>生成</span></div>
+              <div class="model-core">
+                <svg><use href="#icon-brain"></use></svg>
+                <span>LLM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lesson-layout">
+            <article class="lesson-body">
+              <section class="content-section" id="what-is-ai">
+                <div class="section-heading">
+                  <span class="section-index">01</span>
+                  <div>
+                    <p class="eyebrow">定义</p>
+                    <h2>什么是人工智能？</h2>
+                  </div>
+                </div>
+                <p>
+                  人工智能（Artificial Intelligence，AI）是让计算机完成原本需要人类智能的任务的方法与技术的总称。任务可能包括识别图片、理解语言、做决策、生成文字、编写代码或规划步骤。
+                </p>
+                <div class="definition-grid">
+                  <div class="definition-item">
+                    <span class="mini-label">输入</span>
+                    <strong>数据</strong>
+                    <p>文字、图片、声音、代码，都是模型可以学习的材料。</p>
+                  </div>
+                  <div class="definition-item">
+                    <span class="mini-label">过程</span>
+                    <strong>学习规律</strong>
+                    <p>模型从大量样本中调整参数，找到输入与输出之间的关系。</p>
+                  </div>
+                  <div class="definition-item">
+                    <span class="mini-label">输出</span>
+                    <strong>预测或生成</strong>
+                    <p>分类、回答问题、续写文本、生成图片，本质上都是某种输出。</p>
+                  </div>
+                </div>
+                <aside class="note-callout">
+                  <svg><use href="#icon-lightbulb"></use></svg>
+                  <div>
+                    <strong>一句话理解</strong>
+                    <p>AI 是目标，机器学习是实现目标的主要方法，生成式 AI 是其中一个特别擅长“创造新内容”的分支。</p>
+                  </div>
+                </aside>
+              </section>
+
+              <section class="content-section" id="ai-evolution">
+                <div class="section-heading">
+                  <span class="section-index">02</span>
+                  <div>
+                    <p class="eyebrow">关系</p>
+                    <h2>AI、机器学习、大模型怎么区分？</h2>
+                  </div>
+                </div>
+                <div class="concept-stack" aria-label="AI 概念层级">
+                  <div class="concept-layer layer-ai">
+                    <span>人工智能 AI</span>
+                    <small>让机器表现出智能行为的完整领域</small>
+                  </div>
+                  <div class="concept-layer layer-ml">
+                    <span>机器学习 ML</span>
+                    <small>从数据中学习规律，而不是手写所有规则</small>
+                  </div>
+                  <div class="concept-layer layer-dl">
+                    <span>深度学习 DL</span>
+                    <small>使用多层神经网络处理复杂模式</small>
+                  </div>
+                  <div class="concept-layer layer-gen">
+                    <span>生成式 AI / 大模型</span>
+                    <small>学习海量数据后生成文本、图像、音频或代码</small>
+                  </div>
+                </div>
+                <div class="compare-table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">概念</th>
+                        <th scope="col">解决什么问题</th>
+                        <th scope="col">课堂例子</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>传统程序</td>
+                        <td>人把规则写清楚，程序照规则执行</td>
+                        <td>输入成绩，按公式计算总分</td>
+                      </tr>
+                      <tr>
+                        <td>机器学习</td>
+                        <td>从样本中找规律，再用规律预测</td>
+                        <td>根据历史邮件识别垃圾邮件</td>
+                      </tr>
+                      <tr>
+                        <td>生成式 AI</td>
+                        <td>根据提示生成新的内容</td>
+                        <td>根据要求写一段课程介绍</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="content-section" id="how-llm-works">
+                <div class="section-heading">
+                  <span class="section-index">03</span>
+                  <div>
+                    <p class="eyebrow">原理</p>
+                    <h2>大语言模型是怎样工作的？</h2>
+                  </div>
+                </div>
+                <p>
+                  大语言模型（Large Language Model，LLM）通过阅读海量文本，学习词与词、句子与句子之间常见的模式。生成回答时，它会根据上下文预测下一个最可能出现的词，并不断重复这个过程。
+                </p>
+                <div class="process-line" aria-label="大模型工作流程">
+                  <div class="process-step">
+                    <span>1</span>
+                    <strong>切分</strong>
+                    <p>把输入拆成 token</p>
+                  </div>
+                  <div class="process-arrow"><svg><use href="#icon-arrow-right"></use></svg></div>
+                  <div class="process-step">
+                    <span>2</span>
+                    <strong>理解上下文</strong>
+                    <p>分析任务和目标</p>
+                  </div>
+                  <div class="process-arrow"><svg><use href="#icon-arrow-right"></use></svg></div>
+                  <div class="process-step">
+                    <span>3</span>
+                    <strong>预测输出</strong>
+                    <p>逐个生成 token</p>
+                  </div>
+                  <div class="process-arrow"><svg><use href="#icon-arrow-right"></use></svg></div>
+                  <div class="process-step">
+                    <span>4</span>
+                    <strong>返回结果</strong>
+                    <p>组合成可见回答</p>
+                  </div>
+                </div>
+                <div class="term-grid">
+                  <div class="term-item">
+                    <strong>参数</strong>
+                    <p>模型在训练中学会的数值，不是数据库里可逐条查询的答案。</p>
+                  </div>
+                  <div class="term-item">
+                    <strong>Token</strong>
+                    <p>模型处理文本的基本单位，可能是一个字、词或词的一部分。</p>
+                  </div>
+                  <div class="term-item">
+                    <strong>上下文窗口</strong>
+                    <p>模型一次能参考的信息范围，窗口越大，能一起处理的内容越多。</p>
+                  </div>
+                  <div class="term-item">
+                    <strong>幻觉</strong>
+                    <p>模型生成了流畅但事实错误或无来源的内容。</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="content-section" id="model-map">
+                <div class="section-heading">
+                  <span class="section-index">04</span>
+                  <div>
+                    <p class="eyebrow">模型地图</p>
+                    <h2>有哪些常见的大模型？</h2>
+                  </div>
+                </div>
+                <p>
+                  模型名称和版本更新很快，课堂不必背“最新榜单”，更重要的是理解模型家族适合什么任务，以及怎样验证结果。
+                </p>
+                <div class="model-grid">
+                  <article class="model-card">
+                    <div class="model-icon teal"><svg><use href="#icon-sparkles"></use></svg></div>
+                    <h3>通用对话模型</h3>
+                    <p>写作、总结、解释概念、日常问答。</p>
+                    <span>代表：ChatGPT / GPT 系列、Claude、Gemini、通义千问</span>
+                  </article>
+                  <article class="model-card">
+                    <div class="model-icon coral"><svg><use href="#icon-brain"></use></svg></div>
+                    <h3>推理模型</h3>
+                    <p>数学、复杂分析、长链任务与代码调试。</p>
+                    <span>代表：DeepSeek 推理系列、OpenAI o 系列等</span>
+                  </article>
+                  <article class="model-card">
+                    <div class="model-icon yellow"><svg><use href="#icon-terminal"></use></svg></div>
+                    <h3>代码模型</h3>
+                    <p>生成代码、解释项目、修改文件、辅助测试。</p>
+                    <span>代表：Codex、Claude Code、DeepSeek Coder</span>
+                  </article>
+                  <article class="model-card">
+                    <div class="model-icon blue"><svg><use href="#icon-layers"></use></svg></div>
+                    <h3>多模态模型</h3>
+                    <p>同时理解文字、图片、音频或视频。</p>
+                    <span>代表：Gemini、GPT 多模态系列、Qwen-VL</span>
+                  </article>
+                  <article class="model-card">
+                    <div class="model-icon violet"><svg><use href="#icon-wand"></use></svg></div>
+                    <h3>图像与视频模型</h3>
+                    <p>根据提示生成或编辑视觉内容。</p>
+                    <span>代表：Midjourney、Stable Diffusion、Sora 等</span>
+                  </article>
+                  <article class="model-card">
+                    <div class="model-icon green"><svg><use href="#icon-git-branch"></use></svg></div>
+                    <h3>开源模型</h3>
+                    <p>可以下载权重，在自己的设备或服务器部署。</p>
+                    <span>代表：Llama、Qwen、Mistral、DeepSeek 开源系列</span>
+                  </article>
+                </div>
+                <aside class="warning-callout">
+                  <svg><use href="#icon-circle-help"></use></svg>
+                  <div>
+                    <strong>选模型先问四个问题</strong>
+                    <p>任务是文字、图像还是代码？需要速度还是深度推理？内容是否敏感？预算和数据合规要求是什么？</p>
+                  </div>
+                </aside>
+              </section>
+
+              <section class="content-section" id="limits-and-check">
+                <div class="section-heading">
+                  <span class="section-index">05</span>
+                  <div>
+                    <p class="eyebrow">判断</p>
+                    <h2>怎样安全、有效地使用 AI？</h2>
+                  </div>
+                </div>
+                <div class="rule-list">
+                  <div>
+                    <span>01</span>
+                    <p><strong>给足上下文：</strong>说明目标、读者、材料、格式和限制，而不是只说“帮我写一下”。</p>
+                  </div>
+                  <div>
+                    <span>02</span>
+                    <p><strong>要求展示依据：</strong>重要事实要交叉验证，代码要在本地运行，引用要能打开原文。</p>
+                  </div>
+                  <div>
+                    <span>03</span>
+                    <p><strong>保护隐私：</strong>不把身份证号、密码、API Key、未公开作业上传到不信任的服务。</p>
+                  </div>
+                  <div>
+                    <span>04</span>
+                    <p><strong>保留人的责任：</strong>AI 可以给建议，发布、提交和决策仍由使用者负责。</p>
+                  </div>
+                </div>
+
+                <div class="knowledge-check" data-check-group="lesson-1">
+                  <div class="check-head">
+                    <div>
+                      <p class="eyebrow">MASTERY CHECK</p>
+                      <h3>第一课掌握检查</h3>
+                    </div>
+                    <span class="check-count">0 / 5</span>
+                  </div>
+                  <label>
+                    <input type="checkbox" data-progress-item="l1-1" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能区分 AI、机器学习和生成式 AI。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l1-2" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能解释 token、参数、上下文窗口和幻觉。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l1-3" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我知道不同模型家族适合的任务。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l1-4" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我会用上下文、依据和隐私三个角度检查 AI 输出。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l1-5" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能用一句话向同学解释“大模型为什么会生成答案”。</span>
+                  </label>
+                </div>
+              </section>
+            </article>
+
+            <aside class="lesson-rail">
+              <div class="rail-block">
+                <p class="eyebrow">本节目录</p>
+                <a href="#what-is-ai">什么是人工智能</a>
+                <a href="#ai-evolution">几个概念的关系</a>
+                <a href="#how-llm-works">大模型怎样工作</a>
+                <a href="#model-map">常见模型地图</a>
+                <a href="#limits-and-check">使用原则与检查</a>
+              </div>
+              <div class="rail-block rail-quote">
+                <svg><use href="#icon-sparkles"></use></svg>
+                <p>“不要只问 AI 答案是什么，还要问：它是怎样得出这个答案的？”</p>
+              </div>
+              <div class="rail-block">
+                <p class="eyebrow">本课关键词</p>
+                <div class="tag-cloud">
+                  <span>数据</span>
+                  <span>机器学习</span>
+                  <span>Token</span>
+                  <span>参数</span>
+                  <span>幻觉</span>
+                  <span>多模态</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <nav class="chapter-pager" aria-label="章节翻页">
+            <span></span>
+            <button type="button" data-go-chapter="chapter-2">
+              <small>下一课</small>
+              <strong>02 · 接通工具链</strong>
+              <svg><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </nav>
+        </section>
+
+        <section class="chapter" id="chapter-2" data-title="第二课：DeepSeek、Codex 与网站">
+          <div class="chapter-hero lesson-two-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">LESSON 02 · 工具实践</p>
+              <h1>把模型接进工作流，<br /><span>让想法变成可以运行的网站。</span></h1>
+              <p class="hero-lead">
+                这一节完成三件事：给 DeepSeek 申请密钥、理解它在 Codex 中的配置方式、创建一个最小的 GitHub Pages 网站，并知道每一步为什么这样做。
+              </p>
+              <div class="hero-meta">
+                <span><svg><use href="#icon-terminal"></use></svg>约 40 分钟</span>
+                <span><svg><use href="#icon-key"></use></svg>3 个代码片段</span>
+                <span><svg><use href="#icon-check-circle"></use></svg>5 项掌握检查</span>
+              </div>
+            </div>
+            <div class="hero-visual pipeline-visual" aria-hidden="true">
+              <div class="pipeline-node">
+                <svg><use href="#icon-key"></use></svg>
+                <span>API Key</span>
+              </div>
+              <div class="pipeline-link"><span></span></div>
+              <div class="pipeline-node pipeline-node-main">
+                <svg><use href="#icon-terminal"></use></svg>
+                <span>Codex</span>
+              </div>
+              <div class="pipeline-link"><span></span></div>
+              <div class="pipeline-node">
+                <svg><use href="#icon-git-branch"></use></svg>
+                <span>GitHub</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lesson-layout">
+            <article class="lesson-body">
+              <section class="content-section" id="connect-deepseek">
+                <div class="section-heading">
+                  <span class="section-index">01</span>
+                  <div>
+                    <p class="eyebrow">API 接入</p>
+                    <h2>把 DeepSeek 接入 Codex</h2>
+                  </div>
+                </div>
+                <p>
+                  DeepSeek 提供兼容 OpenAI 调用格式的 API，Codex 可以在配置中指定模型提供方、接口地址和环境变量。不同版本的 Codex 界面可能略有不同，但核心步骤一致：拿密钥、设环境变量、写配置、重启验证。
+                </p>
+                <div class="step-list">
+                  <div class="step-item">
+                    <span class="step-number">1</span>
+                    <div>
+                      <h3>申请 API Key</h3>
+                      <p>登录 DeepSeek 开放平台创建 API Key。它相当于“程序调用模型的通行证”，不要发到群里，也不要提交到 GitHub。</p>
+                      <a class="text-link" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">
+                        打开 DeepSeek 开放平台
+                        <svg><use href="#icon-external"></use></svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="step-item">
+                    <span class="step-number">2</span>
+                    <div>
+                      <h3>在 Windows 中设置环境变量</h3>
+                      <p>先只在当前 PowerShell 窗口临时设置，验证成功后，再设置为用户级环境变量。</p>
+                      <div class="code-block">
+                        <div class="code-head">
+                          <span>PowerShell</span>
+                          <button class="copy-button" type="button" aria-label="复制代码">
+                            <svg><use href="#icon-copy"></use></svg>
+                            <span>复制</span>
+                          </button>
+                        </div>
+                        <pre><code><span class="code-comment"># 当前窗口临时生效（把 sk-... 换成自己的 Key）</span>
+$env:DEEPSEEK_API_KEY = "sk-..."
+
+<span class="code-comment"># 写入当前用户的环境变量，之后新开的终端仍可用</span>
+[Environment]::SetEnvironmentVariable(
+  "DEEPSEEK_API_KEY",
+  "sk-...",
+  "User"
+)</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step-item">
+                    <span class="step-number">3</span>
+                    <div>
+                      <h3>编辑 Codex 配置文件</h3>
+                      <p>配置文件通常位于 <code>%USERPROFILE%\.codex\config.toml</code>。加入下面配置后，保存并重新打开 Codex。</p>
+                      <div class="code-block">
+                        <div class="code-head">
+                          <span>config.toml</span>
+                          <button class="copy-button" type="button" aria-label="复制代码">
+                            <svg><use href="#icon-copy"></use></svg>
+                            <span>复制</span>
+                          </button>
+                        </div>
+                        <pre><code>model = "deepseek-chat"
+model_provider = "deepseek"
+
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com/v1"
+env_key = "DEEPSEEK_API_KEY"
+wire_api = "chat"</code></pre>
+                      </div>
+                      <aside class="note-callout compact">
+                        <svg><use href="#icon-circle-help"></use></svg>
+                        <div>
+                          <strong>版本提醒</strong>
+                          <p>如果当前 Codex 版本不接受自定义模型提供方，请改用该版本官方支持的方法，或使用能读取 DeepSeek API 的兼容客户端。配置字段会更新，以你本机安装版本的说明为准。</p>
+                        </div>
+                      </aside>
+                    </div>
+                  </div>
+                  <div class="step-item">
+                    <span class="step-number">4</span>
+                    <div>
+                      <h3>重启并验证</h3>
+                      <p>新建一个 Codex 对话，让它执行一个不会修改文件的小测试，例如：“请用三句话说明这个项目是做什么的，不要修改文件。” 能正常回答，说明模型调用已经连通。</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="security-strip">
+                  <svg><use href="#icon-key"></use></svg>
+                  <div>
+                    <strong>API Key 三条铁律</strong>
+                    <p>不写进网页代码 · 不提交到 Git · 不截图公开分享</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="content-section" id="create-repository">
+                <div class="section-heading">
+                  <span class="section-index">02</span>
+                  <div>
+                    <p class="eyebrow">GitHub</p>
+                    <h2>创建一个新仓库</h2>
+                  </div>
+                </div>
+                <div class="repository-flow">
+                  <div>
+                    <span>1</span>
+                    <strong>New repository</strong>
+                    <p>登录 GitHub，点击右上角“+”，选择 New repository。</p>
+                  </div>
+                  <div>
+                    <span>2</span>
+                    <strong>填写名称</strong>
+                    <p>例如 <code>ai-class-notebook</code>，选择 Public。</p>
+                  </div>
+                  <div>
+                    <span>3</span>
+                    <strong>创建仓库</strong>
+                    <p>勾选 README 方便开始，最后点击 Create repository。</p>
+                  </div>
+                  <div>
+                    <span>4</span>
+                    <strong>连接本地项目</strong>
+                    <p>在项目文件夹中初始化 Git，提交文件并推送到 main。</p>
+                  </div>
+                </div>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>把本地网站推到 GitHub</span>
+                    <button class="copy-button" type="button" aria-label="复制代码">
+                      <svg><use href="#icon-copy"></use></svg>
+                      <span>复制</span>
+                    </button>
+                  </div>
+                  <pre><code>git init
+git add .
+git commit -m "Add AI class notebook website"
+git branch -M main
+git remote add origin https://github.com/lisy-01/ai-class-notebook.git
+git push -u origin main</code></pre>
+                </div>
+                <p class="micro-copy">
+                  如果远端仓库已经有 README，第一次推送前先执行 <code>git pull origin main --allow-unrelated-histories</code>，解决可能的合并冲突后再推送。
+                </p>
+              </section>
+
+              <section class="content-section" id="minimal-website">
+                <div class="section-heading">
+                  <span class="section-index">03</span>
+                  <div>
+                    <p class="eyebrow">网页基础</p>
+                    <h2>一个网站最少需要什么？</h2>
+                  </div>
+                </div>
+                <div class="file-tree" aria-label="静态网站文件结构">
+                  <div class="file-row folder"><span>ai-class-notebook/</span></div>
+                  <div class="file-row"><span class="tree-line"></span><span class="file-icon html">HTML</span><strong>index.html</strong><small>页面内容和结构</small></div>
+                  <div class="file-row"><span class="tree-line"></span><span class="file-icon css">CSS</span><strong>styles.css</strong><small>颜色、布局和动画</small></div>
+                  <div class="file-row"><span class="tree-line"></span><span class="file-icon js">JS</span><strong>app.js</strong><small>菜单、搜索、进度等交互</small></div>
+                  <div class="file-row"><span class="tree-line"></span><span class="file-icon md">MD</span><strong>README.md</strong><small>项目说明与使用方法</small></div>
+                </div>
+                <div class="triad">
+                  <div>
+                    <strong>HTML</strong>
+                    <p>决定页面上有什么：标题、段落、按钮、图片。</p>
+                  </div>
+                  <div>
+                    <strong>CSS</strong>
+                    <p>决定页面长什么样：排版、颜色、间距、响应式。</p>
+                  </div>
+                  <div>
+                    <strong>JavaScript</strong>
+                    <p>决定页面怎么互动：切换章节、复制代码、保存进度。</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="content-section" id="first-codex-prompt">
+                <div class="section-heading">
+                  <span class="section-index">04</span>
+                  <div>
+                    <p class="eyebrow">提示词</p>
+                    <h2>让 Codex 帮你做网站，提示词要写什么？</h2>
+                  </div>
+                </div>
+                <p>模糊的“帮我做个网站”只会得到模糊结果。一个可执行的任务说明应包含目标、受众、内容、风格、技术限制与验收方式。</p>
+                <div class="prompt-card">
+                  <div class="prompt-card-head">
+                    <span><svg><use href="#icon-wand"></use></svg>可复用提示词</span>
+                    <button class="copy-button dark" type="button" aria-label="复制提示词">
+                      <svg><use href="#icon-copy"></use></svg>
+                      <span>复制</span>
+                    </button>
+                  </div>
+                  <pre><code>请在这个仓库中制作一个面向高中生的 AI 课堂笔记本网站。
+
+内容：包含“认识 AI 与大模型”“DeepSeek 接入 Codex
+与创建仓库”“用 Codex 建站并发布到 GitHub Pages”
+三节课。
+
+体验：左侧章节导航，正文可阅读，能搜索、复制代码、
+记录学习进度，手机端也能正常使用。
+
+技术：只使用 HTML、CSS 和原生 JavaScript，
+不依赖后端，可以直接部署到 GitHub Pages。
+
+验收：桌面和手机页面无重叠；所有按钮可用；
+页面加载后能直接看到第一课内容；补全 README。</code></pre>
+                </div>
+              </section>
+
+              <section class="content-section" id="lesson-two-check">
+                <div class="section-heading">
+                  <span class="section-index">05</span>
+                  <div>
+                    <p class="eyebrow">复盘</p>
+                    <h2>第二课掌握检查</h2>
+                  </div>
+                </div>
+                <div class="knowledge-check" data-check-group="lesson-2">
+                  <div class="check-head">
+                    <div>
+                      <p class="eyebrow">MASTERY CHECK</p>
+                      <h3>我能独立完成这条工具链</h3>
+                    </div>
+                    <span class="check-count">0 / 5</span>
+                  </div>
+                  <label>
+                    <input type="checkbox" data-progress-item="l2-1" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我知道 API Key 的作用，并且不会公开它。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l2-2" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能找到 Codex 配置目录并解释各字段的含义。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l2-3" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能使用 Git 把本地项目推送到 GitHub。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l2-4" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能说清 HTML、CSS、JavaScript 各自负责什么。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l2-5" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能写出包含内容、风格、限制和验收标准的任务提示词。</span>
+                  </label>
+                </div>
+              </section>
+            </article>
+
+            <aside class="lesson-rail">
+              <div class="rail-block">
+                <p class="eyebrow">本节目录</p>
+                <a href="#connect-deepseek">DeepSeek 接入 Codex</a>
+                <a href="#create-repository">创建 GitHub 仓库</a>
+                <a href="#minimal-website">网站的基本结构</a>
+                <a href="#first-codex-prompt">给 Codex 的任务说明</a>
+                <a href="#lesson-two-check">掌握检查</a>
+              </div>
+              <div class="rail-block rail-quote">
+                <svg><use href="#icon-terminal"></use></svg>
+                <p>遇到报错先读错误信息，再检查路径、密钥、权限和网络。多数问题不在“模型不够聪明”。</p>
+              </div>
+              <div class="rail-block">
+                <p class="eyebrow">本课关键词</p>
+                <div class="tag-cloud">
+                  <span>API</span>
+                  <span>环境变量</span>
+                  <span>config.toml</span>
+                  <span>Repository</span>
+                  <span>Commit</span>
+                  <span>Push</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <nav class="chapter-pager" aria-label="章节翻页">
+            <button type="button" data-go-chapter="chapter-1">
+              <svg class="page-prev-icon"><use href="#icon-arrow-left"></use></svg>
+              <small>上一课</small>
+              <strong>01 · 认识人工智能</strong>
+            </button>
+            <button type="button" data-go-chapter="chapter-3">
+              <small>下一课</small>
+              <strong>03 · 发布与复用</strong>
+              <svg><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </nav>
+        </section>
+
+        <section class="chapter" id="chapter-3" data-title="第三课：发布网站与使用 Skill">
+          <div class="chapter-hero lesson-three-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">LESSON 03 · 作品上线</p>
+              <h1>从“我电脑上能打开”，<br /><span>到“所有人都能访问”。</span></h1>
+              <p class="hero-lead">
+                学会用 Codex 完成一个可发布的笔记本，配置 GitHub Pages，写出别人看得懂的 README，并把重复工作整理成可复用的 AI Skill。
+              </p>
+              <div class="hero-meta">
+                <span><svg><use href="#icon-rocket"></use></svg>约 35 分钟</span>
+                <span><svg><use href="#icon-git-branch"></use></svg>发布完整流程</span>
+                <span><svg><use href="#icon-check-circle"></use></svg>5 项掌握检查</span>
+              </div>
+            </div>
+            <div class="hero-visual launch-visual" aria-hidden="true">
+              <div class="launch-ring ring-one"></div>
+              <div class="launch-ring ring-two"></div>
+              <div class="launch-code">&lt;html&gt;</div>
+              <div class="launch-rocket">
+                <svg><use href="#icon-rocket"></use></svg>
+              </div>
+              <div class="launch-url">lisy-01.github.io</div>
+            </div>
+          </div>
+
+          <div class="lesson-layout">
+            <article class="lesson-body">
+              <section class="content-section" id="build-with-codex">
+                <div class="section-heading">
+                  <span class="section-index">01</span>
+                  <div>
+                    <p class="eyebrow">一起工作</p>
+                    <h2>用 Codex 做一个真正能用的笔记本</h2>
+                  </div>
+                </div>
+                <p>
+                  Codex 不只是“生成一段代码”。在仓库中工作时，它能读取文件、修改页面、运行测试并检查结果。想让协作顺畅，任务要小步推进，每一步都有清楚的验收标准。
+                </p>
+                <div class="workflow-board">
+                  <div class="workflow-column">
+                    <span>01 / 规划</span>
+                    <strong>先定内容结构</strong>
+                    <p>三节课分别要解决什么问题？每节准备哪些例子、命令和练习？</p>
+                  </div>
+                  <div class="workflow-column">
+                    <span>02 / 实现</span>
+                    <strong>再搭页面体验</strong>
+                    <p>导航、正文、交互、移动端。先完成可阅读的版本，再补充动画。</p>
+                  </div>
+                  <div class="workflow-column">
+                    <span>03 / 验证</span>
+                    <strong>最后逐项检查</strong>
+                    <p>本地打开、按钮测试、手机尺寸、README、无密钥泄漏。</p>
+                  </div>
+                </div>
+                <div class="prompt-card paper">
+                  <div class="prompt-card-head">
+                    <span><svg><use href="#icon-wand"></use></svg>验收型提示词</span>
+                    <button class="copy-button dark" type="button" aria-label="复制提示词">
+                      <svg><use href="#icon-copy"></use></svg>
+                      <span>复制</span>
+                    </button>
+                  </div>
+                  <pre><code>请检查这个笔记本网站并直接修正问题：
+
+1. 逐一测试章节切换、搜索、复制代码、学习进度和打印；
+2. 检查 375px 手机宽度下是否横向溢出或文字重叠；
+3. 检查控制台是否有 JavaScript 报错；
+4. 检查仓库里是否误提交 API Key；
+5. 修改后告诉我改了什么，并列出仍存在的限制。</code></pre>
+                </div>
+              </section>
+
+              <section class="content-section" id="publish-pages">
+                <div class="section-heading">
+                  <span class="section-index">02</span>
+                  <div>
+                    <p class="eyebrow">GitHub Pages</p>
+                    <h2>把网站发布到互联网</h2>
+                  </div>
+                </div>
+                <div class="publish-layout">
+                  <div class="publish-steps">
+                    <div>
+                      <span>1</span>
+                      <p><strong>确认代码已推送</strong>仓库的 main 分支里能看到 <code>index.html</code>。</p>
+                    </div>
+                    <div>
+                      <span>2</span>
+                      <p><strong>打开仓库设置</strong>进入 Settings → Pages。</p>
+                    </div>
+                    <div>
+                      <span>3</span>
+                      <p><strong>选择发布来源</strong>Build and deployment 选择 Deploy from a branch。</p>
+                    </div>
+                    <div>
+                      <span>4</span>
+                      <p><strong>选择 main / root</strong>保存后等待 GitHub Actions 或发布流程完成。</p>
+                    </div>
+                    <div>
+                      <span>5</span>
+                      <p><strong>访问公开链接</strong>通常是 <code>https://用户名.github.io/仓库名/</code>。</p>
+                    </div>
+                  </div>
+                  <div class="url-preview">
+                    <div class="browser-bar">
+                      <span></span><span></span><span></span>
+                      <p>lisy-01.github.io/ai-class-notebook/</p>
+                    </div>
+                    <div class="url-preview-body">
+                      <svg><use href="#icon-book"></use></svg>
+                      <p>AI 课堂笔记本</p>
+                      <span>你的网站上线后会出现在这里</span>
+                    </div>
+                  </div>
+                </div>
+                <aside class="warning-callout">
+                  <svg><use href="#icon-circle-help"></use></svg>
+                  <div>
+                    <strong>打开是 404 怎么办？</strong>
+                    <p>依次检查：Pages 是否已启用；分支是否选对；根目录是否有 index.html；文件名大小写是否正确；Actions 是否发布成功。修改后等待一到两分钟再刷新。</p>
+                  </div>
+                </aside>
+              </section>
+
+              <section class="content-section" id="readme">
+                <div class="section-heading">
+                  <span class="section-index">03</span>
+                  <div>
+                    <p class="eyebrow">项目说明</p>
+                    <h2>让别人知道怎样使用你的作品</h2>
+                  </div>
+                </div>
+                <p>一个公开仓库至少应在 README 中回答四个问题：这是什么、在线地址在哪里、包含什么内容、如何在本地运行。</p>
+                <div class="readme-checklist">
+                  <div><svg><use href="#icon-check-circle"></use></svg><span>项目名称与一句话介绍</span></div>
+                  <div><svg><use href="#icon-check-circle"></use></svg><span>可点击的在线预览地址</span></div>
+                  <div><svg><use href="#icon-check-circle"></use></svg><span>课程目录或主要功能</span></div>
+                  <div><svg><use href="#icon-check-circle"></use></svg><span>本地打开方法与目录结构</span></div>
+                  <div><svg><use href="#icon-check-circle"></use></svg><span>作者、课程背景与更新日期</span></div>
+                </div>
+              </section>
+
+              <section class="content-section" id="skills">
+                <div class="section-heading">
+                  <span class="section-index">04</span>
+                  <div>
+                    <p class="eyebrow">AI Skill</p>
+                    <h2>如何理解和使用 AI Skill？</h2>
+                  </div>
+                </div>
+                <p>
+                  Skill 可以理解成一份写给 AI 的可复用工作手册。它不只写“你是一个专家”，而是把完成某类任务所需的步骤、参考资料、工具规则和验收标准固定下来。下次遇到同类工作，AI 不需要从零猜流程。
+                </p>
+                <div class="skill-anatomy">
+                  <div class="skill-file">
+                    <div class="skill-file-head">
+                      <span>SKILL.md</span>
+                      <small>一个最小 Skill</small>
+                    </div>
+                    <pre><code>---
+name: course-note-editor
+description: 将课堂原始笔记整理成可发布的课程章节
+---
+
+# 课程笔记编辑
+
+## 何时使用
+用户需要把一节课的零散记录整理成教材时。
+
+## 工作流程
+1. 提取概念、命令、示例和易错点
+2. 按“概念 -> 示例 -> 操作 -> 检查”重组
+3. 所有命令给出适用系统
+4. 最后生成 5 道掌握检查
+
+## 约束
+- 不编造老师没有讲过的结论
+- API Key 必须使用占位符
+- 重要事实提醒读者验证</code></pre>
+                  </div>
+                  <div class="skill-side">
+                    <div>
+                      <span>触发</span>
+                      <p>描述任务，或明确点名某个 Skill。</p>
+                    </div>
+                    <div>
+                      <span>执行</span>
+                      <p>AI 读取步骤、脚本和参考资料后按流程工作。</p>
+                    </div>
+                    <div>
+                      <span>复用</span>
+                      <p>下一次同类任务继续使用，减少重复交代。</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="usage-grid">
+                  <article>
+                    <span class="usage-icon"><svg><use href="#icon-sparkles"></use></svg></span>
+                    <h3>直接描述任务</h3>
+                    <p>“把第一课的录音整理成课堂笔记，保留公式和老师强调的例子。”</p>
+                  </article>
+                  <article>
+                    <span class="usage-icon"><svg><use href="#icon-wand"></use></svg></span>
+                    <h3>明确点名 Skill</h3>
+                    <p>在支持该语法的客户端中使用 <code>$skill-name</code>，让任务走指定工作流。</p>
+                  </article>
+                  <article>
+                    <span class="usage-icon"><svg><use href="#icon-layers"></use></svg></span>
+                    <h3>把经验沉淀下来</h3>
+                    <p>当一套步骤反复出现，再把它写成 Skill，而不是每次复制一大段提示词。</p>
+                  </article>
+                </div>
+
+                <div class="skill-ideas">
+                  <p class="eyebrow">适合放进这个笔记本的 Skill</p>
+                  <div class="idea-row">
+                    <span><svg><use href="#icon-book"></use></svg>课堂笔记整理</span>
+                    <span><svg><use href="#icon-brain"></use></svg>概念测验生成</span>
+                    <span><svg><use href="#icon-terminal"></use></svg>代码示例检查</span>
+                    <span><svg><use href="#icon-rocket"></use></svg>Pages 发布检查</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="content-section" id="final-check">
+                <div class="section-heading">
+                  <span class="section-index">05</span>
+                  <div>
+                    <p class="eyebrow">结课作品</p>
+                    <h2>第三课掌握检查</h2>
+                  </div>
+                </div>
+                <div class="knowledge-check" data-check-group="lesson-3">
+                  <div class="check-head">
+                    <div>
+                      <p class="eyebrow">MASTERY CHECK</p>
+                      <h3>我的作品可以被别人使用</h3>
+                    </div>
+                    <span class="check-count">0 / 5</span>
+                  </div>
+                  <label>
+                    <input type="checkbox" data-progress-item="l3-1" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我的仓库中没有密码、API Key 或隐私数据。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l3-2" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能解释 GitHub Pages 为什么能发布静态网站。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l3-3" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>陌生同学能通过 README 找到网址并看懂项目。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-check-item="l3-4" data-progress-item="l3-4" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我已用手机和电脑各测试一次页面。</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" data-progress-item="l3-5" />
+                    <span><i><svg><use href="#icon-check"></use></svg></i>我能说明一个 Skill 由什么组成，以及什么时候值得创建。</span>
+                  </label>
+                </div>
+                <div class="finish-banner">
+                  <svg><use href="#icon-rocket"></use></svg>
+                  <div>
+                    <p class="eyebrow">COURSE COMPLETE</p>
+                    <h3>笔记不是终点，可复用的方法才是。</h3>
+                    <p>把这个网站发给同学，邀请他们提一个问题，再根据问题继续更新下一版。</p>
+                  </div>
+                </div>
+              </section>
+            </article>
+
+            <aside class="lesson-rail">
+              <div class="rail-block">
+                <p class="eyebrow">本节目录</p>
+                <a href="#build-with-codex">用 Codex 做笔记本</a>
+                <a href="#publish-pages">发布到 GitHub Pages</a>
+                <a href="#readme">写好 README</a>
+                <a href="#skills">理解 AI Skill</a>
+                <a href="#final-check">结课检查</a>
+              </div>
+              <div class="rail-block rail-quote">
+                <svg><use href="#icon-rocket"></use></svg>
+                <p>公开作品最重要的标准不是“看起来高级”，而是陌生人能否打开、看懂、使用并反馈。</p>
+              </div>
+              <div class="rail-block">
+                <p class="eyebrow">本课关键词</p>
+                <div class="tag-cloud">
+                  <span>Pages</span>
+                  <span>README</span>
+                  <span>验收</span>
+                  <span>Skill</span>
+                  <span>复用</span>
+                  <span>公开作品</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <nav class="chapter-pager" aria-label="章节翻页">
+            <button type="button" data-go-chapter="chapter-2">
+              <svg class="page-prev-icon"><use href="#icon-arrow-left"></use></svg>
+              <small>上一课</small>
+              <strong>02 · 接通工具链</strong>
+            </button>
+            <span></span>
+          </nav>
+        </section>
+
+        <footer class="site-footer">
+          <p>AI 课堂笔记本 · 记录于 2026</p>
+          <a href="https://github.com/lisy-01/ai-class-notebook" target="_blank" rel="noreferrer">
+            GitHub 仓库
+            <svg><use href="#icon-external"></use></svg>
+          </a>
+        </footer>
+      </main>
     </div>
-    <section class="card summary"><span>用自己的话总结</span><textarea class="small save-field" data-key="summary" placeholder="合上笔记后，用一两句话解释今天学到的核心内容。"></textarea></section>
-  </section>
 
-  <section class="view" id="lab"><div class="forms">
-    <section class="card form"><h2>实验目标</h2><textarea class="save-field" data-key="lab_goal" placeholder="这次实验想验证什么问题？"></textarea></section>
-    <section class="card form"><h2>数据与参数</h2><textarea class="save-field" data-key="lab_setup" placeholder="数据集、模型、关键参数、评价指标…"></textarea></section>
-    <section class="card form"><h2>结果与现象</h2><textarea class="save-field" data-key="lab_result" placeholder="运行结果、曲线、异常现象…"></textarea></section>
-    <section class="card form"><h2>原因与改进</h2><textarea class="save-field" data-key="lab_improve" placeholder="为什么得到这个结果？下次怎样改进？"></textarea></section>
-    <section class="card form"><h2>一句话结论</h2><textarea class="save-field" data-key="lab_conclusion" placeholder="我能从这个实验得出什么结论？"></textarea></section>
-    <section class="card form"><h2>下一步</h2><textarea class="save-field" data-key="lab_next" placeholder="接下来要验证什么？"></textarea></section>
-  </div></section>
+    <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle">
+      <div class="search-box">
+        <svg><use href="#icon-search"></use></svg>
+        <label id="searchTitle" class="sr-only">搜索笔记</label>
+        <input
+          id="searchInput"
+          type="search"
+          autocomplete="off"
+          placeholder="搜索概念、命令或关键词..."
+        />
+        <button class="icon-button" id="closeSearch" type="button" aria-label="关闭搜索">
+          <svg><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <p class="search-empty">输入关键词开始搜索，例如“Token”“API Key”或“GitHub Pages”。</p>
+      </div>
+      <div class="search-footer">
+        <span><kbd>Esc</kbd> 关闭</span>
+        <span>结果来自三章课堂笔记</span>
+      </div>
+    </dialog>
 
-  <section class="view" id="review"><div class="forms">
-    <section class="card form"><h2>我已经理解</h2><textarea class="save-field" data-key="review_known" placeholder="不看笔记，先回忆今天掌握的内容…"></textarea></section>
-    <section class="card form"><h2>我还需要练习</h2><textarea class="save-field" data-key="review_unknown" placeholder="写下令你困惑的公式、方法或问题…"></textarea></section>
-    <section class="card form"><h2>下一步行动</h2><textarea class="save-field" data-key="review_action" placeholder="补概念、重跑实验、问老师，或者再做一道题。"></textarea></section>
-    <section class="card form"><h2>阶段目标</h2><textarea class="save-field" data-key="review_goal" placeholder="完成这一阶段后，我希望能够…"></textarea></section>
-  </div></section>
-  <footer class="footer">DATA · MODEL · TRAIN · EVALUATE · IMPROVE</footer>
-</main>
-
-<button class="fab" id="fab">AI</button>
-<aside class="assistant" id="ai" hidden>
-  <header class="aihead"><span class="robot">AI</span><div><b>AI 学习助手</b><small>本地离线 · 帮你理解课堂内容</small></div><button class="close" id="close-ai">×</button></header>
-  <div class="quick"><button data-action="term">解释术语</button><button data-action="notes">整理笔记</button><button data-action="quiz">出 3 道题</button></div>
-  <div class="chat" id="chat"><div class="msg"><div class="bubble">你好，我可以解释常用 AI 概念，也能帮你检查笔记和生成练习题。</div></div></div>
-  <form class="ask" id="ask"><input id="text" placeholder="例如：什么是过拟合？"><button>↑</button></form>
-</aside>
-
-<script>
-(() => {
-  const storage='ai-class-notebook-v1';
-  const fields=[...document.querySelectorAll('.save-field')];
-  const saved=JSON.parse(localStorage.getItem(storage)||'{}');
-  const status=document.getElementById('save');
-  fields.forEach(el=>{
-    const value=saved[el.dataset.key];
-    if(el.type==='checkbox')el.checked=!!value;else if(value)el.value=value;
-    el.addEventListener('input',save);el.addEventListener('change',save);
-  });
-  let timer;
-  function save(){
-    const data={};fields.forEach(el=>data[el.dataset.key]=el.type==='checkbox'?el.checked:el.value);
-    clearTimeout(timer);status.textContent='正在保存…';
-    timer=setTimeout(()=>{localStorage.setItem(storage,JSON.stringify(data));status.textContent='已自动保存';},150);
-  }
-  const now=new Date();
-  document.getElementById('date').textContent=String(now.getMonth()+1).padStart(2,'0')+' / '+String(now.getDate()).padStart(2,'0');
-  document.getElementById('day').textContent=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'][now.getDay()];
-  let view='课堂笔记';
-  document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
-    tab.classList.add('active');document.getElementById(tab.dataset.view).classList.add('active');view=tab.textContent.trim();
-  });
-  const ai=document.getElementById('ai'),fab=document.getElementById('fab'),chat=document.getElementById('chat'),text=document.getElementById('text');
-  function open(){ai.hidden=false;fab.hidden=true}function close(){ai.hidden=true;fab.hidden=false}
-  fab.onclick=open;document.getElementById('open-ai').onclick=open;document.getElementById('close-ai').onclick=close;
-  function add(content,user=false){const row=document.createElement('div');row.className='msg'+(user?' user':'');const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=content;row.append(bubble);chat.append(row);chat.scrollTop=chat.scrollHeight}
-  const kb=[
-    [/人工智能|\bai\b/,'人工智能是让机器完成感知、学习、推理和决策的技术总称。可以从“问题、数据、方法、评价”四个角度理解。'],
-    [/机器学习|\bml\b/,'机器学习让模型从数据中学习规律。基本流程是：数据 → 训练 → 预测 → 评估。'],
-    [/深度学习|\bdl\b/,'深度学习用多层神经网络自动学习特征。层数更深不一定更好，还要看数据、训练和评估结果。'],
-    [/梯度下降|梯度/,'梯度下降沿损失函数下降的方向更新参数。学习率太大容易震荡，太小则收敛很慢。'],
-    [/反向传播|backprop/i,'反向传播用链式法则计算各层参数的梯度；梯度下降再用这些梯度更新参数。'],
-    [/过拟合|overfit/i,'过拟合是模型记住了训练数据，却对新数据表现差。常见办法有增加数据、正则化、早停和数据增强。'],
-    [/损失函数|loss/i,'损失函数衡量预测与目标的差距，训练的目标就是让损失尽可能小。'],
-    [/transformer/i,'Transformer 是基于注意力机制的神经网络架构，能建模序列中不同位置之间的关系，是很多大模型的基础。'],
-    [/token/i,'Token 是模型处理文本的基本单位，可以是一个字、词或词的一部分。Token 越多，输入成本和计算量通常越高。'],
-    [/幻觉|hallucination/i,'幻觉是模型生成看似合理但不符合事实的信息。应通过检索、引用来源和人工检查来降低风险。']
-  ];
-  function summary(){
-    const topic=document.querySelector('[data-key=topic]').value.trim();
-    const notes=document.querySelector('[data-key=notes]').value.trim();
-    if(!topic&&!notes)return '先在“课堂笔记”里写下本节主题和几条课堂记录，我就能帮你检查结构。';
-    return '当前主题：'+(topic||'未填写')+'\n笔记字数：'+notes.length+'\n建议检查：\n① 是否写清问题与结论？\n② 是否记录方法的关键步骤？\n③ 疑问是否已经标记？';
-  }
-  function answer(input){
-    for(const [match,reply] of kb)if(match.test(input))return reply;
-    if(/整理|总结|重点/.test(input))return summary();
-    if(/题|练习|quiz/i.test(input))return '复习题：\n1. 今天的方法要解决什么问题？\n2. 它和上一种方法的核心差别是什么？\n3. 如果结果不好，你会先检查哪三个地方？';
-    return '可以按“问题 → 概念 → 方法 → 实验 → 结论”来理解。你正在查看「'+view+'」。也可以直接问我梯度下降、过拟合、Transformer 等术语。';
-  }
-  document.getElementById('ask').onsubmit=e=>{e.preventDefault();const q=text.value.trim();if(!q)return;add(q,true);text.value='';setTimeout(()=>add(answer(q)),200)};
-  document.querySelectorAll('[data-action]').forEach(btn=>btn.onclick=()=>{
-    const action=btn.dataset.action;
-    if(action==='term'){add('请告诉我你想理解的 AI 术语，例如：梯度下降、过拟合、Transformer。',true);return}
-    if(action==='notes'){add('帮我整理课堂笔记',true);setTimeout(()=>add(summary()),200);return}
-    add('出 3 道复习题',true);setTimeout(()=>add(answer('出题')),200);
-  });
-})();
-</script>
-</body>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="assets/app.js"></script>
+  </body>
 </html>
