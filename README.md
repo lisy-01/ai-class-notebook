@@ -14,6 +14,20 @@ GitHub Pages 发布后访问：
 2. **接通工具链**：DeepSeek API 接入 Codex、环境变量与配置、创建 GitHub 仓库、制作静态网站。
 3. **发布与复用**：用 Codex 完成网站、发布到 GitHub Pages、编写 README、理解并使用 AI Skill。
 
+## 农业科研复现专题
+
+科研分析页位于 `research/`，在线访问：
+
+`https://lisy-01.github.io/ai-class-notebook/research/`
+
+专题复现孙学成等（2006）《低温胁迫下钼对冬小麦抗氧化酶活性的影响》，包含论文实验设计整理、O₂⁻ 时间曲线数字化复绘、SOD 报告值复核、方向与显著性证据矩阵，以及自建的 `skills/molybdenum-cold-wheat/SKILL.md` 工作流。
+
+重新运行分析：
+
+```powershell
+node skills/molybdenum-cold-wheat/scripts/analyze_molybdenum.mjs --data research/data --output research/results --web-data research/report/data.js
+```
+
 ## 功能
 
 - 三章课程切换与章节目录

@@ -1,0 +1,17 @@
+cultivar,mo_efficiency,mo_treatment,stress_days,o2_rate,unit,uncertainty
+97003,high,without_mo,0,4.5,nmol_gFW_min,approx_0.2
+97003,high,without_mo,2,6.3,nmol_gFW_min,approx_0.2
+97003,high,without_mo,4,7.3,nmol_gFW_min,approx_0.2
+97003,high,without_mo,6,8.0,nmol_gFW_min,approx_0.2
+97003,high,with_mo,0,1.5,nmol_gFW_min,approx_0.2
+97003,high,with_mo,2,3.3,nmol_gFW_min,approx_0.2
+97003,high,with_mo,4,3.8,nmol_gFW_min,approx_0.2
+97003,high,with_mo,6,4.2,nmol_gFW_min,approx_0.2
+97014,low,without_mo,0,6.1,nmol_gFW_min,approx_0.2
+97014,low,without_mo,2,7.8,nmol_gFW_min,approx_0.2
+97014,low,without_mo,4,9.4,nmol_gFW_min,approx_0.2
+97014,low,without_mo,6,10.7,nmol_gFW_min,approx_0.2
+97014,low,with_mo,0,1.7,nmol_gFW_min,approx_0.2
+97014,low,with_mo,2,2.9,nmol_gFW_min,approx_0.2
+97014,low,with_mo,4,3.3,nmol_gFW_min,approx_0.2
+97014,low,with_mo,6,4.5,nmol_gFW_min,approx_0.2

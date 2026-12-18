@@ -1,0 +1,5 @@
+cultivar,mo_efficiency,endpoint,phase,reported_percent,unit,source
+97003,high,SOD,0_day,64,percent_increase,Results_2.3
+97014,low,SOD,0_day,72,percent_increase,Results_2.3
+97003,high,SOD,2_to_6_day_mean,34,percent_increase,Results_2.3
+97014,low,SOD,2_to_6_day_mean,70,percent_increase,Results_2.3

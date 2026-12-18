@@ -1,0 +1,6 @@
+endpoint,endpoint_label,total_records,significant_records,consistency_percent
+O2_production_rate,超氧阴离子产生速率,8,8,100
+SOD,SOD,8,8,100
+CAT,CAT,8,7,100
+POD,POD,8,7,100
+APX,APX,6,6,100

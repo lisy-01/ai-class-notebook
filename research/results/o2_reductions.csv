@@ -1,0 +1,9 @@
+cultivar,mo_efficiency,stress_days,without_mo_rate,with_mo_rate,absolute_reduction,reduction_percent
+97003,high,0,4.5,1.5,3,66.67
+97003,high,2,6.3,3.3,3,47.62
+97003,high,4,7.3,3.8,3.5,47.95
+97003,high,6,8,4.2,3.8,47.5
+97014,low,0,6.1,1.7,4.4,72.13
+97014,low,2,7.8,2.9,4.9,62.82
+97014,low,4,9.4,3.3,6.1,64.89
+97014,low,6,10.7,4.5,6.2,57.94

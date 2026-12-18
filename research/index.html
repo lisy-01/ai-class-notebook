@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="复现孙学成等（2006）低温胁迫下钼对冬小麦抗氧化酶活性影响的科研分析报告。" />
+    <meta name="theme-color" content="#173231" />
+    <title>钼与冬小麦抗寒 · 科研复现</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="report/report.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H3"></path><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h6"></path></symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"></path><path d="M8 19c-3 .9-3-1.5-4-2"></path></symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
+      <symbol id="icon-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m6 9 3 3-3 3"></path><path d="M13 15h5"></path></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 16 4-4 4 2 5-7"></path></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1 1 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></symbol>
+    </svg>
+
+    <header class="report-header">
+      <div class="header-inner">
+        <a class="brand" href="../">
+          <span class="brand-mark"><svg><use href="#icon-book"></use></svg></span>
+          <span><strong>AI 课堂笔记本</strong><small>农业科研复现专题</small></span>
+        </a>
+        <nav class="header-nav" aria-label="报告导航">
+          <a href="#question">研究问题</a>
+          <a href="#findings">核心发现</a>
+          <a href="#charts">交互图表</a>
+          <a href="#workflow">Skill 工作流</a>
+          <a href="#reproducibility">复现说明</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-link" href="../"><svg><use href="#icon-book"></use></svg><span>返回笔记本</span></a>
+          <a class="header-link icon-only" href="https://github.com/lisy-01/ai-class-notebook" target="_blank" rel="noreferrer" aria-label="GitHub 仓库"><svg><use href="#icon-github"></use></svg></a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">AGRICULTURAL RESEARCH · WINTER WHEAT</p>
+            <h1>低温胁迫下，钼如何<br /><span>守住冬小麦的抗氧化防线？</span></h1>
+            <p class="hero-lead">
+              复现孙学成等（2006）发表于《中国农业科学》的盆栽试验：比较钼高效品种 97003 与钼低效品种 97014 在施钼和不施钼条件下，低温处理 0、2、4、6 天后的活性氧与抗氧化酶响应。
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#findings">查看核心发现 <svg><use href="#icon-arrow-right"></use></svg></a>
+              <a class="secondary-button" href="https://kns.cnki.net/kcms2/article/abstract?v=XoC28iAbEmQ8n8wbRyHXwqUF-F54u0SRf8VJG1PKUmuLrEg-cSw-ysYv5oubty311DXShNmlPVCh21nTg9zzOWbObaDLSg_Af9fcWOWDUXtm8S34Cc-r-E-_phwIjniPnOrv3jd8yXA=" target="_blank" rel="noreferrer">查看原论文 <svg><use href="#icon-arrow-right"></use></svg></a>
+            </div>
+            <dl class="hero-stats">
+              <div><dt>2 × 2 × 4</dt><dd>品种 × 施钼 × 时间</dd></div>
+              <div><dt id="statEvidence">38</dt><dd>证据记录</dd></div>
+              <div><dt id="statReduction">58.44%</dt><dd>O₂⁻ 平均降幅</dd></div>
+              <div><dt id="statRatio">2.06×</dt><dd>低效品种 SOD 响应倍率</dd></div>
+            </dl>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-caption"><span>WINTER WHEAT · 5/2°C</span><strong>钼与抗寒</strong></div>
+            <div class="visual-species species-adelie"><i></i><span>97003 钼高效</span></div>
+            <div class="visual-species species-chinstrap"><i></i><span>97014 钼低效</span></div>
+            <div class="visual-species species-gentoo"><i></i><span>Mo 0.15 mg/kg</span></div>
+            <div class="visual-axis">
+              <div class="axis-row"><span>O₂⁻</span><b style="--bar: 64%"></b><small>↓ 58%</small></div>
+              <div class="axis-row"><span>SOD</span><b style="--bar: 70%"></b><small>↑ 34–70%</small></div>
+              <div class="axis-row"><span>CAT</span><b style="--bar: 76%"></b><small>↑ 显著</small></div>
+              <div class="axis-row"><span>POD</span><b style="--bar: 84%"></b><small>↑ 显著</small></div>
+            </div>
+            <div class="visual-center"><svg><use href="#icon-chart"></use></svg><span>ROS</span></div>
+            <div class="visual-note">施钼降低活性氧、提高抗氧化酶活性</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip">
+        <div class="trust-inner">
+          <span><svg><use href="#icon-database"></use></svg>已发表盆栽试验</span>
+          <span><svg><use href="#icon-terminal"></use></svg>一键重跑分析</span>
+          <span><svg><use href="#icon-shield"></use></svg>7 项质量检查</span>
+          <span><svg><use href="#icon-chart"></use></svg>3 组交互图表</span>
+        </div>
+      </section>
+
+      <section class="report-section" id="question">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">01 · RESEARCH NEED</p><h2>真实科研需求：钼能否缓解低温氧化胁迫？</h2></div>
+            <p>低温会诱导冬小麦产生过量活性氧，造成膜脂过氧化。研究通过施钼与不施钼的对照，检验钼是否增强 SOD、CAT、POD、APX 防御系统，并比较不同钼效率品种的基因型差异。</p>
+          </div>
+          <div class="question-grid">
+            <article class="question-main">
+              <span class="article-label">复现目标</span>
+              <h3>定量复核施钼对 O₂⁻ 产生速率和抗氧化酶活性的影响，并把论文结论组织成可验证的数据与网页。</h3>
+              <p>试验采用盆栽设计，每千克土施 Mo 0.15 mg，每处理 4 个重复；幼苗先于常温培养，再进入 5℃/2℃（昼/夜）人工气候箱，于低温处理 0、2、4、6 d 取第一片完全展开叶测定生理指标。</p>
+              <div class="question-tags"><span>97003 钼高效</span><span>97014 钼低效</span><span>0 / 2 / 4 / 6 d</span><span>3 个关键抗氧化酶 + 1 个 ROS 指标</span></div>
+            </article>
+            <div class="hypothesis-list">
+              <article><span>H1</span><div><strong>施钼降低活性氧</strong><p>施钼处理冬小麦叶片的 O₂⁻ 产生速率在低温处理前后均显著低于不施钼。</p></div></article>
+              <article><span>H2</span><div><strong>施钼提高抗氧化酶活性</strong><p>低温处理 2、4、6 d 时，SOD、CAT、POD、APX 活性在施钼后均显著提高。</p></div></article>
+              <article><span>H3</span><div><strong>低效品种响应更强</strong><p>钼低效品种 97014 的酶活性提升幅度与缺钼伤害风险均高于 97003。</p></div></article>
+            </div>
+          </div>
+          <aside class="paper-note">
+            <div class="paper-note-label">论文核心结论</div>
+            <blockquote>“钼通过调控活性氧代谢过程来影响冬小麦的抗寒力。”</blockquote>
+            <p>施钼后冬小麦能通过较正常的低温锻炼过程，在更长时间低温胁迫下维持较高抗寒力；低效品种缺钼叶片抗氧化酶下降幅度更大，可能是其更易受低温伤害的原因之一。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="report-section findings-section" id="findings">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">02 · KEY FINDINGS</p><h2>数据支持的四个核心发现</h2></div>
+            <p>所有指标由自建 SKILL 脚本从仓库中的数据文件自动计算，定量结果与可核验来源一并保留。</p>
+          </div>
+          <div class="finding-grid">
+            <article class="finding-card finding-teal">
+              <span class="finding-number" id="findingReduction">58.44%</span>
+              <h3>施钼显著降低 O₂⁻ 积累</h3>
+              <p>基于图 1 数字化近似值，施钼处理在 8 个“品种 × 时间”点全部更低，平均降幅 <strong id="findingReductionText">58.44%</strong>。</p>
+            </article>
+            <article class="finding-card finding-coral">
+              <span class="finding-number" id="findingRatio">2.06×</span>
+              <h3>低效品种 SOD 响应更强</h3>
+              <p>低温处理 2–6 d，论文报告 97014 的 SOD 平均提升 <strong>70%</strong>，97003 为 <strong>34%</strong>，响应倍率约为 <strong id="findingRatioText">2.06</strong>。</p>
+            </article>
+            <article class="finding-card finding-yellow">
+              <span class="finding-number" id="findingEvidence">36 / 38</span>
+              <h3>全周期结论高度一致</h3>
+              <p>38 条证据记录中 36 条达到显著；低温 2、4、6 d 的 <strong>30 / 30</strong> 条比较全部显著，且方向完全一致。</p>
+            </article>
+            <article class="finding-card finding-blue">
+              <span class="finding-number" id="findingException">2 项</span>
+              <h3>处理前存在基因型差异</h3>
+              <p>0 d 时 97003 的 CAT 与 POD 对施钼尚未显著响应，而 97014 已出现显著提高，说明基线效应受基因型调节。</p>
+            </article>
+          </div>
+          <div class="interpretation-band">
+            <div><p class="eyebrow">机制串联</p><h3>抗氧化酶与活性氧指标构成双向证据</h3></div>
+            <p>施钼一方面使 O₂⁻ 产生速率下降，另一方面使 SOD、CAT、POD、APX 活性升高。酶活性的升高先于或伴随低温处理延长而表现为“先升后降或突降”，与植株经历低温锻炼后再逐渐失守的过程一致。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section charts-section" id="charts">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">03 · INTERACTIVE FIGURES</p><h2>重新绘制的证据图表</h2></div>
+            <p>图表由浏览器根据分析数据实时生成；可切换品种与筛选条件。论文原图仅用于核对趋势，不直接嵌入网页。</p>
+          </div>
+
+          <article class="figure-panel">
+            <div class="figure-head">
+              <div><span class="figure-index">图 1</span><h3>超氧阴离子产生速率动态</h3><p>图 1 数字化近似值，单位 nmol·g⁻¹ FW·min⁻¹；点击品种切换。</p></div>
+              <div class="segmented" role="group" aria-label="选择品种"><button class="is-active" type="button" data-o2-cultivar="97003">97003 高效</button><button type="button" data-o2-cultivar="97014">97014 低效</button></div>
+            </div>
+            <div id="o2Chart" class="means-chart" aria-live="polite"></div>
+            <p class="figure-caption" id="o2Caption">—</p>
+          </article>
+
+          <div class="figure-pair">
+            <article class="figure-panel">
+              <div class="figure-head compact"><div><span class="figure-index">图 2</span><h3>论文报告的 SOD 提升百分比</h3></div></div>
+              <div id="sodChart" class="means-chart" aria-live="polite"></div>
+              <p class="figure-caption">结果 2.3 明确报告：低温前提升 64% 与 72%；低温 2–6 d 平均提升 34% 与 70%。</p>
+            </article>
+            <article class="figure-panel">
+              <div class="figure-head compact"><div><span class="figure-index">图 3</span><h3>施钼效应显著性矩阵</h3></div></div>
+              <div class="scatter-controls" role="group" aria-label="筛选品种"><button class="is-active" type="button" data-evidence-cultivar="all">全部品种</button><button type="button" data-evidence-cultivar="97003">97003</button><button type="button" data-evidence-cultivar="97014">97014</button></div>
+              <div id="evidenceChart" aria-live="polite"></div>
+              <p class="figure-caption">绿色表示该条件下论文报告达到显著水平；黄色表示部分品种显著；灰色表示未纳入。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section workflow-section" id="workflow">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">04 · CUSTOM SKILL</p><h2>把论文复现流程写成 SKILL</h2></div>
+            <p>技能文件位于 <code>skills/molybdenum-cold-wheat/SKILL.md</code>，定义了输入数据规范、计算步骤、质量门槛与输出格式。</p>
+          </div>
+          <div class="workflow-layout">
+            <ol class="workflow-steps">
+              <li><span>01</span><div><h3>整理可追溯输入</h3><p>将图 1 数字化值、论文报告值、方向与显著性分别存为 CSV，并明确标注数据来源与不确定性。</p></div></li>
+              <li><span>02</span><div><h3>执行定量分析</h3><p>计算各时点 O₂⁻ 降幅、品种均值、SOD 响应倍率与证据一致性，不补造原始重复值。</p></div></li>
+              <li><span>03</span><div><h3>通过质量门槛</h3><p>检查行数、字段、非负值、方向一致性、论文报告值保留与输出有限性。</p></div></li>
+              <li><span>04</span><div><h3>输出图表与网页数据</h3><p>生成 CSV、JSON、3 张 SVG 和 <code>research/report/data.js</code>，供本页交互读取。</p></div></li>
+            </ol>
+            <div class="skill-command">
+              <div class="command-head"><span><svg><use href="#icon-terminal"></use></svg>工作流调用记录</span><button class="copy-command" id="copyCommand" type="button"><svg><use href="#icon-copy"></use></svg><span>复制命令</span></button></div>
+              <pre><code>node skills/molybdenum-cold-wheat/scripts/analyze_molybdenum.mjs --data research/data --output research/results --web-data research/report/data.js</code></pre>
+              <div class="command-meta"><span><svg><use href="#icon-check"></use></svg>确定性输出</span><span><svg><use href="#icon-check"></use></svg>零第三方依赖</span><span><svg><use href="#icon-check"></use></svg>Node.js</span></div>
+            </div>
+          </div>
+          <div class="artifact-links">
+            <a href="https://github.com/lisy-01/ai-class-notebook/blob/main/skills/molybdenum-cold-wheat/SKILL.md" target="_blank" rel="noreferrer"><span>SKILL.md</span><small>技能定义与质量门槛</small><svg><use href="#icon-arrow-right"></use></svg></a>
+            <a href="https://github.com/lisy-01/ai-class-notebook/blob/main/skills/molybdenum-cold-wheat/scripts/analyze_molybdenum.mjs" target="_blank" rel="noreferrer"><span>analyze_molybdenum.mjs</span><small>完整分析代码</small><svg><use href="#icon-arrow-right"></use></svg></a>
+            <a href="results/summary.json" target="_blank"><span>summary.json</span><small>结构化复现结果</small><svg><use href="#icon-download"></use></svg></a>
+            <a href="results/o2_reductions.csv" target="_blank"><span>o2_reductions.csv</span><small>逐时点降幅表</small><svg><use href="#icon-download"></use></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section repro-section" id="reproducibility">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">05 · REPRODUCIBILITY</p><h2>质量检查、数据边界与引用</h2></div>
+            <p>报告保留“论文原始报告值”“图 1 数字化近似值”“方向与显著性证据”三类数据的区别。</p>
+          </div>
+          <div class="repro-grid">
+            <article class="quality-panel"><div class="panel-title"><span><svg><use href="#icon-shield"></use></svg>自动质量检查</span><strong id="qualityStatus">7 / 7 通过</strong></div><div id="qualityChecks" class="quality-checks"></div></article>
+            <article class="data-panel"><div class="panel-title"><span><svg><use href="#icon-database"></use></svg>数据整理范围</span><strong>不伪造原始重复值</strong></div><div id="dataSummary" class="data-summary"></div><div class="download-row"><a href="data/o2_timecourse.csv"><svg><use href="#icon-download"></use></svg>O₂⁻ 数字化表</a><a href="data/reported_summary.csv"><svg><use href="#icon-download"></use></svg>SOD 报告值</a><a href="data/evidence_matrix.csv"><svg><use href="#icon-download"></use></svg>证据矩阵</a></div></article>
+          </div>
+          <div class="limits-panel">
+            <div><h3>方法边界</h3><p>公开页面未提供 4 个生物学重复的原始测量值，O₂⁻ 曲线是对图 1 的近似数字化，误差约 ±0.2；CAT、POD、APX 只复现论文报告的方向与显著性，不生成虚假的酶活性数值。</p></div>
+            <div><h3>复现声明</h3><p>脚本无第三方运行库、无随机过程和时间戳，同一输入重复执行会产生一致结果。质量检查覆盖 16 条 O₂⁻ 记录、38 条证据记录及 4 条 SOD 报告值。</p></div>
+          </div>
+          <div class="references">
+            <h3>文献引用</h3>
+            <p>孙学成，谭启玲，胡承孝，甘巧巧，易长城. 低温胁迫下钼对冬小麦抗氧化酶活性的影响[J]. 中国农业科学，2006，39(5)：952–959. CNKI：ZNYK200605014.</p>
+            <p>论文方法依据：盆栽试验，每千克土施 Mo 0.15 mg，每处理 4 个重复，5℃/2℃（昼/夜）低温处理，分别于 0、2、4、6 d 取样。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="report-footer">
+      <div><strong>AI 课堂笔记本 · 农业科研分析专题</strong><span>论文复现 · 自建 Skill · 可复现分析 · GitHub Pages</span></div>
+      <div class="footer-links"><a href="../">返回课堂笔记</a><a href="https://github.com/lisy-01/ai-class-notebook" target="_blank" rel="noreferrer">GitHub 仓库</a></div>
+    </footer>
+    <div class="report-toast" id="reportToast" role="status" aria-live="polite"></div>
+    <script src="report/data.js"></script>
+    <script src="report/report.js"></script>
+  </body>
+</html>
